@@ -2,7 +2,7 @@ import { ResumeData } from "./types";
 
 export const resumeData: ResumeData = {
   name: "Suhama Mustafa",
-  title: "Full Stack Developer | Next.js • React • Node.js | AI/LLM Integrations",
+  title: "Full Stack Developer & Medical AI Researcher",
   email: "suhamamustafa1@gmail.com",
   phone: "+92 344 1272583",
   location: "Rawalpindi, Pakistan",
@@ -11,9 +11,8 @@ export const resumeData: ResumeData = {
     github: "https://github.com/suhama101",
     leetcode: "https://leetcode.com/u/suhama",
   },
-  cvUrl: "/Suhama_Mustafa_Full_Stack_CV.pdf",
   summary:
-    "Full Stack Developer with production experience building AI-powered web applications for live government clients. Proficient in Next.js, React, Node.js, and LLM integration, with end-to-end ownership of SaaS and ML projects from design to deployment. Hackathon participant with experience applying AI solutions under real-world constraints. Currently pursuing MS Software Engineering at NUST.",
+    "I am a Full Stack Developer and an MS Software Engineering researcher at the National University of Sciences and Technology (NUST), Military College of Signals. I build production web applications and AI-powered products while researching medical image understanding through computer vision and vision-language models.",
   experience: [
     {
       role: "Software Developer",
@@ -21,11 +20,12 @@ export const resumeData: ResumeData = {
       location: "Rawalpindi, Pakistan",
       period: "September 2025 – May 2026",
       achievements: [
-        "Built and delivered a full-stack prototype to government client ISSB using Next.js, Node.js, and Aiven Cloud (MySQL), independently contributing to 80%+ of the application alongside senior engineers.",
+        "Delivered a full-stack government-client application for ISSB using Next.js, Node.js, REST APIs, and MySQL, contributing over 80% of the build across dynamic UI, backend APIs, and database schema design.",
         "Developed and deployed 3+ live modules on PAGB (pagb.org.pk), a live government production platform, collaborating in an Agile team via Git workflows and code reviews.",
-        "Designed and built an HTML5/CSS/JavaScript dashboard prototype for FPCDL submitted to client stakeholders for design approval.",
+        "Designed the FPSC administrative dashboard prototype for client stakeholder review.",
         "Developed responsive UI/UX components and integrated REST APIs across multiple client projects, improving reusability and reducing frontend delivery time.",
         "Independently built the Hardware and Software sections of the Inotech company website using HTML, CSS, and JavaScript.",
+        "Worked on FASER, a multimodal emotion-monitoring system combining facial expression recognition with speech-based emotion analysis, using PyTorch, OpenCV, and EfficientNetV2.",
       ],
     },
     {
@@ -45,7 +45,7 @@ export const resumeData: ResumeData = {
       institution: "NUST Military College of Signals",
       location: "Rawalpindi, Pakistan",
       period: "September 2025 – Present",
-      cvData: "CGPA: 3.37 / 4.0",
+      cvData: "CGPA: 3.37 / 4.0 · Expected completion: May 2027",
       coursework:
         "Data Mining, Computer Vision, Cloud Computing, Advanced Software Engineering, Software Quality Engineering, Software System Design & Architecture, Research Methodology, Software Project Management, Software Requirements Engineering.",
     },
@@ -57,19 +57,29 @@ export const resumeData: ResumeData = {
       cvData: "CGPA: 3.1 / 4.0",
     },
   ],
+  academicFoundation: [
+    { degree: "FSc Pre-Medical", institution: "Reader Group of Colleges", period: "2019–2021" },
+    { degree: "Matriculation", institution: "Presentation Convent High School, Sargodha", period: "2019" },
+  ],
   skills: {
     frontend: ["React.js", "Next.js", "TypeScript", "JavaScript", "HTML5", "CSS3", "Tailwind CSS"],
-    backend: ["Node.js", "Express.js", "Python", "REST APIs", "JWT Authentication"],
-    databases: ["Supabase (PostgreSQL)", "MySQL", "Aiven Cloud"],
+    backend: ["Node.js", "Express.js", "Python", "REST APIs", "JWT Authentication", "C#", ".NET"],
+    databases: ["MongoDB", "PostgreSQL", "Supabase", "MySQL", "Aiven Cloud"],
     ai_ml: [
-      "LLM Integration (Gemini, Groq)",
+      "Gemini LLM Integration",
+      "Groq LLM Integration",
       "Prompt Engineering",
-      "Model Fine-tuning",
-      "NLP",
-      "Machine Learning",
-      "Streamlit",
+      "LLM Integration",
       "n8n AI Workflows",
+      "Multimodal AI",
+      "Prompt-Based Methods",
+      "Image-Text Learning",
     ],
+    medical_ai: ["Medical Image Analysis", "Medical Image Classification", "Medical Vision-Language Models", "Vision-Language Models", "Multimodal Learning", "Zero-Shot Classification"],
+    deep_learning: ["PyTorch", "Convolutional Neural Networks", "Vision Transformers", "ResNet", "ViT", "MaxViT", "EfficientNetV2"],
+    research: ["Literature Review", "Problem Formulation", "Experimental Design", "Model Evaluation", "Class-Imbalance Analysis", "Comparative Evaluation"],
+    libraries: ["PyTorch", "TensorFlow", "OpenCV", "scikit-learn"],
+    programming: ["Python", "JavaScript", "TypeScript", "SQL", "C#"],
     tools: [
       "Git",
       "GitHub",
@@ -90,78 +100,85 @@ export const resumeData: ResumeData = {
         title: "ISSB Website — Government Client",
         tech: "Next.js, Node.js, Aiven Cloud (MySQL)",
         links: ["https://issb-sand.vercel.app", "https://issb.gov.pk"],
-        description:
-          "Delivered a fully functional, production-ready application to Inter Services Selection Board (ISSB) Pakistan — contributing to 80% of the full-stack build including REST APIs, dynamic UI, and database schema design. Built secure, government-grade features: dynamic schedule management, gallery, candidate portal, and contact modules. Application approved by client.",
+        description: "Full-stack government-client web application using Next.js, Node.js, REST APIs, and MySQL. Contributed over 80% across dynamic interfaces, backend APIs, and database schema design.",
       },
       {
         title: "PAGB Website — Pakistan Army Green Book",
         tech: "Next.js, Node.js, REST APIs",
         links: ["https://pagb.org.pk"],
-        description:
-          "Designed and deployed a fully responsive, production-grade UI/UX for pagb.org.pk — a live government platform for Pakistan Army academic and military research publications. Developed and deployed 3+ functional modules in an Agile team; platform is live and publicly accessible.",
+        description: "Developed and deployed 3+ live modules for Pakistan Army Green Book, with responsive interfaces, REST API integration, Git workflows, code reviews, and Agile delivery.",
       },
       {
-        title: "FPCDL Dashboard — Government Client",
+        title: "FPSC Administrative Dashboard",
         tech: "HTML5, CSS3, JavaScript",
         links: ["https://fpsc-eight.vercel.app"],
-        description:
-          "Designed and built a comprehensive dashboard prototype for FPCDL incorporating branding, organizational imagery, and role-specific UI flows tailored to government administrative workflows.",
+        description: "UI/UX Dashboard Prototype for an administrative workflow. This work is presented as a design prototype, not a deployed production application.",
       },
       {
         title: "Inotech Solutions Website",
         tech: "HTML, CSS, JavaScript",
         links: ["https://inotech.vercel.app/hardware/hardware.html"],
-        description:
-          "Independently designed and developed the Hardware and Software sections of the Inotech company website, improving frontend structure, navigation, and sector-based filtering UI.",
+        description: "Independently developed the Hardware and Software sections of the Inotech company website for frontend service presentation.",
       },
     ],
     independent: [
       {
-        title: "SmartHire AI — AI-Powered Hiring Platform (SaaS)",
+        title: "SmartHire AI — AI-Powered Hiring SaaS",
         tech: "Next.js, Node.js, Gemini LLM, JWT Authentication",
         links: ["https://smarthire-ai-lrq8.vercel.app"],
-        description:
-          "Built an end-to-end AI hiring platform with resume parsing, Gemini LLM integration, JWT authentication, and candidate fit scoring — demonstrating full SaaS product ownership from design to deployment. Engineered structured prompt pipelines for JSON extraction from unstructured PDF text; integrated batch candidate ranking and job description matching for recruiters.",
+        description: "An end-to-end AI-powered hiring platform for resume processing and candidate evaluation, with resume parsing, Gemini LLM integration, JWT authentication, structured JSON extraction, candidate fit scoring, batch candidate ranking, and job-description matching.",
       },
       {
-        title: "AI / Machine Learning Projects",
-        tech: "Transfer Learning, Deep Learning, n8n Workflows",
-        achievements: [
-          "Image Classification: Fine-tuned a deep learning model for multi-class image classification using transfer learning, improving prediction accuracy across test sets.",
-          "News Classification (n8n Workflow): Built an automated news categorization pipeline integrating AI models into an n8n workflow for real-time processing.",
-          "AI Model POCs & Testing: Conducted structured experiments on LLM and ML models; produced performance benchmarking reports comparing model outputs.",
-        ],
+        title: "Care Circle — Food and Essentials Redistribution Application",
+        tech: "Applied research platform",
+        links: ["https://github.com/softwareengineer698-glitch/ASE", "https://foodbridge-chi-nine.vercel.app/"],
+        description: "Developed as a semester project, Care Circle is a technology-supported food and essentials redistribution application designed for the Pakistani context. The project was subsequently extended into a research manuscript titled ‘From Waste to Welfare: A Mobile Platform for Redistribution of Food and Essentials.’",
+        type: "Applied research",
       },
     ],
   },
   research: [
     {
-      title: "Improving Floyd's Algorithm for Efficient Cycle Detection",
-      publication: "Mehran University Research Journal of Engineering & Technology",
-      status: "Under Review",
-      description:
-        "Analyzed effect of list size, cycle length, and start position on Floyd's algorithm; developed a predictive model to estimate detection steps with applications in graph theory and real-time systems.",
-      authors: ["Suhama Mustafa", "Hikmat Ullah Khan", "Irshad Ali", "Hadia Abu Bakar", "Anam Naz"],
-    },
-    {
-      title: "Food Distribution Application — Research Paper",
-      publication: "Manuscript in Preparation | MCS, NUST",
-      status: "Manuscript in Preparation",
-      description:
-        "Co-developing a mobile-first food redistribution platform with real-time geolocation matching.",
-      authors: ["Suhama Mustafa", "Aamir Yousaf", "Muhammad Ali", "Dr. Nazia Bibi", "Shafa-at Ali Sheikh"],
-    },
-    {
-      title: "RARE26 Grand Challenge | EndoVis, MICCAI 2026",
-      publication: "rare26.grand-challenge.org",
-      status: "2026",
-      description:
-        "Participating in RARE26, an AI-based image classification challenge for early Barrett's neoplasia detection.",
+      title: "RARE26 Grand Challenge — EndoVis, MICCAI 2026",
+      publication: "Medical Image Classification Research",
+      status: "Challenge research · 2026",
+      description: "Research on early neoplasia detection in Barrett’s esophagus endoscopy images under severe class imbalance and cross-centre variation.",
       authors: ["Suhama Mustafa"],
       link: "https://rare26.grand-challenge.org",
+      details: ["Evaluated ResNet, MaxViT, GastroNet-pretrained ResNet-50, and Vision Transformer (ViT-S).", "Developed and evaluated a three-seed ViT-S/16 ensemble.", "Participating team in the Closed Testing Phase; eligible, according to the challenge terms cited in my CV, for co-authorship on the challenge summary paper, which is in preparation."],
+      metrics: [{ label: "Recall", value: "96.15%" }, { label: "PPV", value: "65.79%" }, { label: "Specificity", value: "97.06%" }, { label: "AUROC", value: "0.989" }, { label: "AUPRC", value: "0.961" }],
+      standings: ["Open Phase: 136th out of 258", "Selected for the Closed Testing Phase", "One of 31 teams selected from 381 total participants", "Final phase ranking: 23rd"],
+    },
+    {
+      title: "MS Thesis — Medical Vision-Language Models & Multimodal Medical Image Understanding",
+      publication: "NUST, Military College of Signals · Ongoing",
+      status: "Ongoing",
+      description: "Conducting research on medical vision-language models and multimodal learning, with a current focus on training-free zero-shot medical image classification.",
+      authors: ["Suhama Mustafa"],
+      details: ["Investigating how medical textual knowledge can be effectively integrated with visual representations, including image-adaptive knowledge retrieval and weighting strategies.", "Evaluating these approaches across multiple medical imaging datasets and model configurations to understand when knowledge adaptation is beneficial and where its limitations arise."],
+    },
+  ],
+  manuscripts: [
+    {
+      title: "From Waste to Welfare: A Mobile Platform for Redistribution of Food and Essentials",
+      authors: ["Suhama Mustafa", "Aamir Yousaf", "Muhammad Ali", "Nazia Bibi", "Shafa-at Ali Sheikh"],
+      status: "First Author — Under Review, Wiley (Submitted: October 2026)",
+      description: "Presents Care Circle, a technology-supported food redistribution application designed for the Pakistani context.",
+    },
+    {
+      title: "Empirical Analysis of Structural Parameters Affecting Floyd’s Cycle Detection Algorithm in Linked Lists",
+      authors: ["Suhama Mustafa", "Hikmat Ullah Khan", "Irshad Ali", "Hadia Abu Bakar", "Anam Naz"],
+      status: "First Author — Revision Resubmitted, Mehran University Research Journal of Engineering and Technology (Submitted Aug 2025, Revised Sep 2026)",
+      description: "Empirical study of how list size, cycle length, and cycle start position determine Floyd’s iteration count, with a comparison to Brent’s algorithm and a regression-based predictive model.",
     },
   ],
   achievements: [
+    {
+      title: "Cybersecurity Hackathon | NUST",
+      period: "July 18, 2026",
+      links: ["https://registration.digiinn360cyberrange.com/"],
+      description: "Participated in a cybersecurity hackathon at NUST focused on practical cybersecurity challenges in a competitive environment.",
+    },
     {
       title: "National Hackathon | FAST University Islamabad Autocamp",
       period: "June 2026",

@@ -9,7 +9,6 @@ export interface ResumeData {
     github: string;
     leetcode: string;
   };
-  cvUrl: string;
   summary: string;
   experience: {
     role: string;
@@ -26,11 +25,21 @@ export interface ResumeData {
     cvData: string;
     coursework?: string;
   }[];
+  academicFoundation: {
+    degree: string;
+    institution: string;
+    period: string;
+  }[];
   skills: {
     frontend: string[];
     backend: string[];
     databases: string[];
     ai_ml: string[];
+    medical_ai: string[];
+    deep_learning: string[];
+    research: string[];
+    libraries: string[];
+    programming: string[];
     tools: string[];
   };
   projects: {
@@ -48,6 +57,7 @@ export interface ResumeData {
       links?: string[];
       description?: string;
       achievements?: string[];
+      type?: string;
     }[];
   };
   research: {
@@ -57,6 +67,16 @@ export interface ResumeData {
     description: string;
     authors: string[];
     link?: string;
+    details?: string[];
+    metrics?: { label: string; value: string }[];
+    standings?: string[];
+    note?: string;
+  }[];
+  manuscripts: {
+    title: string;
+    authors: string[];
+    status: string;
+    description: string;
   }[];
   achievements: {
     title: string;
