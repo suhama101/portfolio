@@ -67,7 +67,7 @@ button { cursor: pointer; }
 .experience-body li { align-items: flex-start; color: #475467; display: flex; font-size: 13px; gap: 10px; line-height: 1.65; margin: 11px 0; max-width: 760px; }
 .experience-body li svg { color: #2563eb; flex: 0 0 16px; margin-top: 3px; }
 .projects-section { padding-bottom: 0; }
-.filter-row { display: flex; gap: 8px; margin: 38px 0 22px; }
+.filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 38px 0 22px; }
 .filter-button { background: transparent; border: 1px solid #d0d5dd; border-radius: 6px; color: #667085; font-size: 11px; padding: 9px 13px; }
 .filter-button:hover, .filter-button.active { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
 .project-grid { display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -78,12 +78,19 @@ button { cursor: pointer; }
 .project-number { color: #98a2b3; font-size: 11px; font-weight: 700; }
 .project-badge, .status { background: #eff6ff; border-radius: 4px; color: #2563eb; font-size: 10px; font-weight: 700; letter-spacing: .04em; padding: 5px 8px; }
 .project-card h3 { font-size: 22px; letter-spacing: -.035em; line-height: 1.25; margin: 28px 0 12px; }
+.project-meta { color: #667085; font-size: 12px; line-height: 1.5; margin-bottom: 16px; }
+.project-thumbnail { background: #f2f4f7; border: 1px solid #e4e7ec; border-radius: 7px; display: block; height: auto; margin-bottom: 18px; width: 100%; }
 .project-card p, .project-bullets { color: #667085; font-size: 13px; line-height: 1.7; }
 .project-card p { margin: 0 0 18px; }
 .tech-list { display: flex; flex-wrap: wrap; gap: 7px; }
 .tech-list span { background: #f2f4f7; border-radius: 4px; color: #475467; font-size: 10px; padding: 6px 8px; }
 .project-bullets { margin-top: 18px; }
 .project-bullets li { margin: 8px 0; }
+.project-details { border-top: 1px solid #eaecf0; margin-top: 18px; padding-top: 14px; }
+.project-details summary { color: #2563eb; cursor: pointer; font-size: 12px; font-weight: 700; }
+.project-details summary:hover { color: #1d4ed8; }
+.project-details p { margin: 12px 0 8px; }
+.project-details ul { color: #667085; font-size: 13px; line-height: 1.7; margin: 0; padding-left: 18px; }
 .project-links { display: flex; gap: 18px; margin-top: auto; padding-top: 24px; }
 .text-link { align-items: center; color: #2563eb; display: inline-flex; font-size: 12px; font-weight: 700; gap: 4px; }
 .text-link:hover { color: #1d4ed8; }

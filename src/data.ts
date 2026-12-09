@@ -15,6 +15,15 @@ export const resumeData: ResumeData = {
     "I am a Full Stack Developer and an MS Software Engineering researcher at the National University of Sciences and Technology (NUST), Military College of Signals. I build production web applications and AI-powered products while researching medical image understanding through computer vision and vision-language models.",
   experience: [
     {
+      role: "Web Developer",
+      company: "Noshirwan & Sons",
+      location: "Remote, Pakistan",
+      period: "November 2026 – Present",
+      achievements: [
+        "Developed and deployed a responsive corporate website using Next.js, React, TypeScript, and Tailwind CSS. Responsible for production deployment, technical SEO, Google indexing, website maintenance, and ongoing digital improvements.",
+      ],
+    },
+    {
       role: "Software Developer",
       company: "Inotech Solutions",
       location: "Rawalpindi, Pakistan",
@@ -96,6 +105,33 @@ export const resumeData: ResumeData = {
   },
   projects: {
     professional: [
+      {
+        title: "Noshirwan & Sons — Corporate Website",
+        tech: "Next.js, React, TypeScript, Tailwind CSS, GitHub, Vercel, DirectAdmin, Google Search Console",
+        description: "Designed, developed, and deployed a responsive corporate website for Noshirwan & Sons, showcasing industrial supplies, procurement services, construction materials, and IT solutions.",
+        clientDetails: {
+          role: "Web Developer",
+          period: "November 2026 – Present",
+          thumbnail: {
+            src: "/noshirwan-sons-homepage.webp",
+            alt: "Desktop homepage of the Noshirwan & Sons corporate website",
+            width: 1440,
+            height: 810,
+          },
+          liveUrl: "https://www.noshirwantraders.com/",
+          description: "Built the production website with dedicated service pages, product categories, a blog, and business contact information. Managed production deployment, domain integration, technical SEO, Google indexing, and ongoing maintenance.",
+          contributions: [
+            "Designed and developed the responsive corporate website.",
+            "Implemented dedicated service pages and 11 product categories.",
+            "Built reusable UI components and consistent navigation.",
+            "Implemented the blog listing and individual article layouts.",
+            "Configured SEO metadata, canonical URLs, an XML sitemap, and robots.txt.",
+            "Verified Google indexing through Google Search Console.",
+            "Managed version control, deployment, and production hosting using GitHub, Vercel, and DirectAdmin.",
+            "Integrated social media profiles and business contact information.",
+          ],
+        },
+      },
       {
         title: "ISSB Website — Government Client",
         tech: "Next.js, Node.js, Aiven Cloud (MySQL)",

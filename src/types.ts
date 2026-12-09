@@ -1,3 +1,12 @@
+export interface ClientProjectDetails {
+  role: string;
+  period: string;
+  thumbnail: { src: string; alt: string; width: number; height: number };
+  liveUrl: string;
+  description: string;
+  contributions: string[];
+}
+
 export interface ResumeData {
   name: string;
   title: string;
@@ -47,8 +56,9 @@ export interface ResumeData {
       title: string;
       tech: string;
       role?: string;
-      links: string[];
+      links?: string[];
       description: string;
+      clientDetails?: ClientProjectDetails;
     }[];
     independent: {
       title: string;
