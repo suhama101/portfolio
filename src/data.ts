@@ -1,5 +1,29 @@
 import { ResumeData } from "./types";
 
+export const competitions = [
+  {
+    title: "NASA Space Apps Challenge 2026",
+    distinction: "Galactic Problem Solver",
+    date: "November 14–15, 2026",
+    description: "Participated in collaborative problem-solving efforts addressing challenges on Earth and in space.",
+    certificate: "/certificates/nasa-space-apps-challenge-2026.pdf",
+  },
+  {
+    title: "Capital Youth Expo 2026 — AI Challenge",
+    distinction: "AI Coder",
+    date: "December 2, 2026",
+    venue: "Pak-China Friendship Centre, Islamabad",
+    certificate: "/certificates/capital-youth-expo-2026-ai-challenge.pdf",
+  },
+  {
+    title: "Capital Youth Expo 2026 — Hackathon",
+    distinction: "AI Coder",
+    date: "December 2, 2026",
+    venue: "Pak-China Friendship Centre, Islamabad",
+    certificate: "/certificates/capital-youth-expo-2026-hackathon.pdf",
+  },
+];
+
 export const resumeData: ResumeData = {
   name: "Suhama Mustafa",
   title: "Full Stack Developer, AI Engineer & Medical AI Researcher",
