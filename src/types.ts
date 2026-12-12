@@ -96,9 +96,11 @@ export interface ResumeData {
   }[];
   achievements: {
     title: string;
-    period?: string;
-    links?: string[];
-    description: string;
+    period: string;
+    distinction?: string;
+    venue?: string;
+    links?: PortfolioLink[];
+    description?: string;
   }[];
 }
 

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowDown, ArrowUpRight, BookOpen, Check, Github, GraduationCap, Linkedin, Mail, MapPin, Menu, Phone, X } from "lucide-react";
-import { competitions, resumeData } from "./data";
+import { resumeData } from "./data";
 import type { ClientProjectDetails, PortfolioLink } from "./types";
 
 type Project = { title: string; tech: string; links?: PortfolioLink[]; description?: string; achievements?: string[]; type: "professional" | "independent"; clientDetails?: ClientProjectDetails };
@@ -80,30 +80,37 @@ export default function UnifiedApp() {
       <section className="section-wrap section-block manuscripts-section" id="manuscripts"><SectionHeading eyebrow="Research Manuscripts" title="Two first-author manuscripts under review" /><div className="manuscript-grid">{resumeData.manuscripts.map((item) => <article className="manuscript-card" key={item.title}><span className="status">{item.status}</span><h3>{item.title}</h3><p>{item.description}</p><div className="authors"><strong>Authors</strong><span>{item.authors.join(", ")}</span></div></article>)}</div></section>
       <section className="section-wrap section-block skills-section" id="skills"><SectionHeading eyebrow="Toolkit" title="Technical & research skills" copy="A deliberately broad toolkit for building, integrating, evaluating, and communicating technical work." /><div className="skills-toolbar"><span>Search the stack</span><input aria-label="Search skills" value={skillSearch} onChange={(event) => setSkillSearch(event.target.value)} placeholder="e.g. Next.js, ViT, PostgreSQL" /></div><div className="skills-grid">{skillGroups.map(([name, groupItems]) => { const items = groupItems.filter((item) => item.toLowerCase().includes(skillSearch.toLowerCase())); return <div className="skill-group" key={name}><h3>{name}</h3><div>{items.map((item) => <span key={item}>{item}</span>)}</div></div>; })}</div></section>
       <section className="section-wrap section-block education-section" id="education"><SectionHeading eyebrow="Education" title="Academic foundation" /><div className="education-list">{resumeData.education.map((item) => <article key={item.degree}><GraduationCap size={20} /><div><h3>{item.degree}</h3><p>{item.institution} · {item.location}</p><span>{item.period} · {item.cvData}</span>{item.coursework && <p className="coursework"><strong>Coursework completed:</strong> {item.coursework}</p>}</div></article>)}</div><div className="education-list foundation-list">{resumeData.academicFoundation.map((item) => <article key={item.degree}><GraduationCap size={20} /><div><h3>{item.degree}</h3><p>{item.institution}</p><span>{item.period}</span></div></article>)}</div></section>
-      <section className="section-wrap activities section-block"><SectionHeading eyebrow="Additional Work" title="Community and competition work" /><div className="activities-grid">{resumeData.achievements.map((item) => <article key={item.title}><div><span>{item.period}</span><h3>{item.title}</h3></div><p>{item.description}</p>{item.links?.map((link) => <ExternalLink key={link} href={link} label={item.title.includes("Cybersecurity") ? "Event Website" : "Open link"} />)}</article>)}</div></section>
       <section className="section-wrap activities section-block" id="competitions" aria-labelledby="competitions-title">
         <div className="section-heading">
+          <span className="eyebrow">Additional Work</span>
           <h2 id="competitions-title">Hackathons &amp; Competitions</h2>
         </div>
-        <div className="activities-grid competition-grid">
-          {competitions.map((competition) => (
+        <div className="activities-grid">
+          {resumeData.achievements.map((competition) => (
             <article key={competition.title}>
               <div>
-                <span>{competition.date}</span>
+                <span>{competition.period}</span>
                 <h3>{competition.title}</h3>
-                <p><strong>{competition.distinction}</strong></p>
+                {competition.distinction && <p><strong>{competition.distinction}</strong></p>}
                 {competition.venue && <p>{competition.venue}</p>}
                 {competition.description && <p>{competition.description}</p>}
               </div>
-              <a
-                className="button button-outline"
-                href={competition.certificate}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`View Certificate for ${competition.title} (PDF, opens in a new tab)`}
-              >
-                View Certificate <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
+              {competition.links && (
+                <div className="activity-links">
+                  {competition.links.map(({ href, label }) => (
+                    <a
+                      key={href}
+                      className="button button-outline"
+                      href={href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${label} for ${competition.title} (opens in a new tab)`}
+                    >
+                      {label} <ArrowUpRight size={15} aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+              )}
             </article>
           ))}
         </div>

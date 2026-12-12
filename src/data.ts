@@ -1,29 +1,5 @@
 import { ResumeData } from "./types";
 
-export const competitions = [
-  {
-    title: "NASA Space Apps Challenge 2026",
-    distinction: "Galactic Problem Solver",
-    date: "November 14–15, 2026",
-    description: "Participated in collaborative problem-solving efforts addressing challenges on Earth and in space.",
-    certificate: "/certificates/nasa-space-apps-challenge-2026.pdf",
-  },
-  {
-    title: "Capital Youth Expo 2026 — AI Challenge",
-    distinction: "AI Coder",
-    date: "December 2, 2026",
-    venue: "Pak-China Friendship Centre, Islamabad",
-    certificate: "/certificates/capital-youth-expo-2026-ai-challenge.pdf",
-  },
-  {
-    title: "Capital Youth Expo 2026 — Hackathon",
-    distinction: "AI Coder",
-    date: "December 2, 2026",
-    venue: "Pak-China Friendship Centre, Islamabad",
-    certificate: "/certificates/capital-youth-expo-2026-hackathon.pdf",
-  },
-];
-
 export const resumeData: ResumeData = {
   name: "Suhama Mustafa",
   title: "Full Stack Developer, AI Engineer & Medical AI Researcher",
@@ -257,33 +233,54 @@ export const resumeData: ResumeData = {
   ],
   achievements: [
     {
-      title: "Cybersecurity Hackathon | NUST (MCS)",
+      title: "Capital Youth Expo 2026 — Hackathon",
+      distinction: "AI Coder",
+      period: "December 2, 2026",
+      venue: "Pak-China Friendship Centre, Islamabad",
+      links: [{ href: "/certificates/capital-youth-expo-2026-hackathon.pdf", label: "View Certificate" }],
+    },
+    {
+      title: "Capital Youth Expo 2026 — AI Challenge",
+      distinction: "AI Coder",
+      period: "December 2, 2026",
+      venue: "Pak-China Friendship Centre, Islamabad",
+      links: [{ href: "/certificates/capital-youth-expo-2026-ai-challenge.pdf", label: "View Certificate" }],
+    },
+    {
+      title: "NASA Space Apps Challenge 2026",
+      distinction: "Galactic Problem Solver",
+      period: "November 14–15, 2026",
+      description: "Participated in collaborative problem-solving efforts addressing challenges on Earth and in space.",
+      links: [{ href: "/certificates/nasa-space-apps-challenge-2026.pdf", label: "View Certificate" }],
+    },
+    {
+      title: "Cybersecurity Hackathon — NUST (MCS)",
       period: "July 18, 2026",
       description: "Participated in a cybersecurity hackathon at NUST (MCS) focused on practical cybersecurity challenges in a competitive environment.",
     },
     {
-      title: "National Hackathon | FAST University Islamabad Autocamp",
+      title: "National Hackathon — FAST University Islamabad Autocamp",
       period: "June 2026",
-      links: ["https://github.com/suhama101/fast-hackathon"],
+      links: [{ href: "https://github.com/suhama101/fast-hackathon", label: "GitHub" }],
       description:
         "Participated in the National Hackathon Autocamp at FAST University Islamabad — built and presented an AI-powered solution under competitive time constraints, collaborating with a team to deliver a working product.",
     },
     {
-      title: "CUST Hackathon | Capital University of Science and Technology",
+      title: "CUST Hackathon",
       period: "June 2026",
-      links: ["https://github.com/suhama101/-BidEngine"],
+      links: [{ href: "https://github.com/suhama101/-BidEngine", label: "GitHub" }],
       description:
         "Participated in CUST Hackathon — built an AI-powered Bid Engine that automates bid generation and analysis using LLM integration; project repository available on GitHub.",
     },
     {
       title: "Evorozen Innovators Hackathon",
       period: "June 2026",
-      links: ["https://evorozen-innovators-hackathon.devpost.com"],
+      links: [{ href: "https://evorozen-innovators-hackathon.devpost.com", label: "Devpost" }],
       description:
         "Participated in the Evorozen Innovators Hackathon — an online competitive event focused on building innovative AI and software solutions under time constraints.",
     },
     {
-      title: "AI Hackathon | NUST (MCS)",
+      title: "AI Hackathon — NUST (MCS)",
       period: "February 2026",
       description:
         "Participated in an AI Hackathon organised by NUST (MCS) — built and presented an AI-powered solution under time constraints, collaborating with a team to prototype and demo a working product.",
