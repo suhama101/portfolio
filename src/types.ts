@@ -1,3 +1,8 @@
+export interface PortfolioLink {
+  href: string;
+  label: string;
+}
+
 export interface ClientProjectDetails {
   role: string;
   period: string;
@@ -17,6 +22,7 @@ export interface ResumeData {
     linkedin: string;
     github: string;
     leetcode: string;
+    medium: string;
   };
   summary: string;
   experience: {
@@ -56,7 +62,7 @@ export interface ResumeData {
       title: string;
       tech: string;
       role?: string;
-      links?: string[];
+      links?: PortfolioLink[];
       description: string;
       clientDetails?: ClientProjectDetails;
     }[];
@@ -64,7 +70,7 @@ export interface ResumeData {
       title: string;
       tech: string;
       role?: string;
-      links?: string[];
+      links?: PortfolioLink[];
       description?: string;
       achievements?: string[];
       type?: string;
@@ -76,7 +82,7 @@ export interface ResumeData {
     status: string;
     description: string;
     authors: string[];
-    link?: string;
+    links?: PortfolioLink[];
     details?: string[];
     metrics?: { label: string; value: string }[];
     standings?: string[];

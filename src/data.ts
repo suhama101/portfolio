@@ -2,7 +2,7 @@ import { ResumeData } from "./types";
 
 export const resumeData: ResumeData = {
   name: "Suhama Mustafa",
-  title: "Full Stack Developer & Medical AI Researcher",
+  title: "Full Stack Developer, AI Engineer & Medical AI Researcher",
   email: "suhamamustafa1@gmail.com",
   phone: "+92 344 1272583",
   location: "Rawalpindi, Pakistan",
@@ -10,9 +10,10 @@ export const resumeData: ResumeData = {
     linkedin: "https://linkedin.com/in/suhama-mustafa-b58a152a5",
     github: "https://github.com/suhama101",
     leetcode: "https://leetcode.com/u/suhama",
+    medium: "https://medium.com/@suhamamustafa1",
   },
   summary:
-    "I am a Full Stack Developer and an MS Software Engineering researcher at the National University of Sciences and Technology (NUST), Military College of Signals. I build production web applications and AI-powered products while researching medical image understanding through computer vision and vision-language models.",
+    "I build production web applications and AI agent skills using the Model Context Protocol (MCP). As an MS Software Engineering researcher at NUST (MCS), I study medical image understanding through computer vision and vision-language models.",
   experience: [
     {
       role: "Web Developer",
@@ -51,7 +52,7 @@ export const resumeData: ResumeData = {
   education: [
     {
       degree: "MS Software Engineering",
-      institution: "NUST Military College of Signals",
+      institution: "NUST (MCS)",
       location: "Rawalpindi, Pakistan",
       period: "September 2025 – Present",
       cvData: "CGPA: 3.37 / 4.0 · Expected completion: May 2027",
@@ -79,6 +80,10 @@ export const resumeData: ResumeData = {
       "Groq LLM Integration",
       "Prompt Engineering",
       "LLM Integration",
+      "Model Context Protocol (MCP)",
+      "AI Agent Development",
+      "SKILL.md",
+      "Agent Workflows",
       "n8n AI Workflows",
       "Multimodal AI",
       "Prompt-Based Methods",
@@ -135,39 +140,51 @@ export const resumeData: ResumeData = {
       {
         title: "ISSB Website — Government Client",
         tech: "Next.js, Node.js, Aiven Cloud (MySQL)",
-        links: ["https://issb-sand.vercel.app", "https://issb.gov.pk"],
+        links: [
+          { href: "https://issb.gov.pk", label: "Live Site" },
+        ],
         description: "Full-stack government-client web application using Next.js, Node.js, REST APIs, and MySQL. Contributed over 80% across dynamic interfaces, backend APIs, and database schema design.",
       },
       {
         title: "PAGB Website — Pakistan Army Green Book",
         tech: "Next.js, Node.js, REST APIs",
-        links: ["https://pagb.org.pk"],
+        links: [{ href: "https://pagb.org.pk", label: "Live Site" }],
         description: "Developed and deployed 3+ live modules for Pakistan Army Green Book, with responsive interfaces, REST API integration, Git workflows, code reviews, and Agile delivery.",
       },
       {
         title: "FPSC Administrative Dashboard",
         tech: "HTML5, CSS3, JavaScript",
-        links: ["https://fpsc-eight.vercel.app"],
+        links: [{ href: "https://fpsc-eight.vercel.app", label: "Open Project" }],
         description: "UI/UX Dashboard Prototype for an administrative workflow. This work is presented as a design prototype, not a deployed production application.",
       },
       {
         title: "Inotech Solutions Website",
         tech: "HTML, CSS, JavaScript",
-        links: ["https://inotech.vercel.app/hardware/hardware.html"],
+        links: [{ href: "https://inotech.vercel.app/hardware/hardware.html", label: "Open Project" }],
         description: "Independently developed the Hardware and Software sections of the Inotech company website for frontend service presentation.",
       },
     ],
     independent: [
       {
-        title: "SmartHire AI — AI-Powered Hiring SaaS",
-        tech: "Next.js, Node.js, Gemini LLM, JWT Authentication",
-        links: ["https://smarthire-ai-lrq8.vercel.app"],
-        description: "An end-to-end AI-powered hiring platform for resume processing and candidate evaluation, with resume parsing, Gemini LLM integration, JWT authentication, structured JSON extraction, candidate fit scoring, batch candidate ranking, and job-description matching.",
+        title: "SmartHire AI — Full-Stack App & Published AI Agent Skill",
+        tech: "MCP, SKILL.md, Next.js, Node.js, Gemini LLM, JWT Authentication",
+        links: [
+          { href: "https://smarthire-ai-lrq8.vercel.app/", label: "Live Demo" },
+          { href: "https://github.com/suhama101/smarthire-ai", label: "GitHub" },
+          { href: "https://www.agensi.io/skills/smarthire-ai", label: "Agensi Skill" },
+        ],
+        description: "Published on Agensi as a standalone AI agent skill with Model Context Protocol (MCP) integration and a SKILL.md architecture. It analyzes resume evidence against a supplied job description, calculates a deterministic job-fit score, identifies skill gaps, and builds a personalized learning roadmap.",
+        achievements: [
+          "The original full-stack hiring application supports resume parsing, structured data extraction, job-description matching, and batch candidate ranking.",
+        ],
       },
       {
         title: "Care Circle — Food and Essentials Redistribution Application",
         tech: "Applied research platform",
-        links: ["https://github.com/softwareengineer698-glitch/ASE", "https://foodbridge-chi-nine.vercel.app/"],
+        links: [
+          { href: "https://github.com/softwareengineer698-glitch/ASE", label: "GitHub" },
+          { href: "https://foodbridge-chi-nine.vercel.app/", label: "Live Application" },
+        ],
         description: "Developed as a semester project, Care Circle is a technology-supported food and essentials redistribution application designed for the Pakistani context. The project was subsequently extended into a research manuscript titled ‘From Waste to Welfare: A Mobile Platform for Redistribution of Food and Essentials.’",
         type: "Applied research",
       },
@@ -180,14 +197,20 @@ export const resumeData: ResumeData = {
       status: "Challenge research · 2026",
       description: "Research on early neoplasia detection in Barrett’s esophagus endoscopy images under severe class imbalance and cross-centre variation.",
       authors: ["Suhama Mustafa"],
-      link: "https://rare26.grand-challenge.org",
-      details: ["Evaluated ResNet, MaxViT, GastroNet-pretrained ResNet-50, and Vision Transformer (ViT-S).", "Developed and evaluated a three-seed ViT-S/16 ensemble.", "Participating team in the Closed Testing Phase; eligible, according to the challenge terms cited in my CV, for co-authorship on the challenge summary paper, which is in preparation."],
+      links: [
+        { href: "https://github.com/suhama101/RARE26-Barretts-Neoplasia-Classification", label: "GitHub" },
+        { href: "https://rare26.grand-challenge.org/", label: "Challenge Website" },
+      ],
+      details: [
+        "Evaluated ResNet, MaxViT, GastroNet-pretrained ResNet-50, and Vision Transformers.",
+        "Developed and evaluated a three-seed ViT-S/16 ensemble.",
+      ],
       metrics: [{ label: "Recall", value: "96.15%" }, { label: "PPV", value: "65.79%" }, { label: "Specificity", value: "97.06%" }, { label: "AUROC", value: "0.989" }, { label: "AUPRC", value: "0.961" }],
-      standings: ["Open Phase: 136th out of 258", "Selected for the Closed Testing Phase", "One of 31 teams selected from 381 total participants", "Final phase ranking: 23rd"],
+      standings: ["136th among 258 participants in the Open Phase", "23rd among 31 selected teams in Closed Testing"],
     },
     {
       title: "MS Thesis — Medical Vision-Language Models & Multimodal Medical Image Understanding",
-      publication: "NUST, Military College of Signals · Ongoing",
+      publication: "NUST (MCS)",
       status: "Ongoing",
       description: "Conducting research on medical vision-language models and multimodal learning, with a current focus on training-free zero-shot medical image classification.",
       authors: ["Suhama Mustafa"],
@@ -204,21 +227,20 @@ export const resumeData: ResumeData = {
     {
       title: "Empirical Analysis of Structural Parameters Affecting Floyd’s Cycle Detection Algorithm in Linked Lists",
       authors: ["Suhama Mustafa", "Hikmat Ullah Khan", "Irshad Ali", "Hadia Abu Bakar", "Anam Naz"],
-      status: "First Author — Revision Resubmitted, Mehran University Research Journal of Engineering and Technology (Submitted Aug 2025, Revised Sep 2026)",
+      status: "First Author — Under Review, Mehran University Research Journal of Engineering and Technology (Submitted Aug 2025, Revision Resubmitted Sep 2026)",
       description: "Empirical study of how list size, cycle length, and cycle start position determine Floyd’s iteration count, with a comparison to Brent’s algorithm and a regression-based predictive model.",
     },
   ],
   achievements: [
     {
-      title: "Cybersecurity Hackathon | NUST",
+      title: "Cybersecurity Hackathon | NUST (MCS)",
       period: "July 18, 2026",
-      links: ["https://registration.digiinn360cyberrange.com/"],
-      description: "Participated in a cybersecurity hackathon at NUST focused on practical cybersecurity challenges in a competitive environment.",
+      description: "Participated in a cybersecurity hackathon at NUST (MCS) focused on practical cybersecurity challenges in a competitive environment.",
     },
     {
       title: "National Hackathon | FAST University Islamabad Autocamp",
       period: "June 2026",
-      links: ["https://github.com/suhama101/fast-hackathon", "https://aihackathon.atomcamp.com"],
+      links: ["https://github.com/suhama101/fast-hackathon"],
       description:
         "Participated in the National Hackathon Autocamp at FAST University Islamabad — built and presented an AI-powered solution under competitive time constraints, collaborating with a team to deliver a working product.",
     },
@@ -237,10 +259,10 @@ export const resumeData: ResumeData = {
         "Participated in the Evorozen Innovators Hackathon — an online competitive event focused on building innovative AI and software solutions under time constraints.",
     },
     {
-      title: "AI Hackathon | NUST Military College of Signals",
+      title: "AI Hackathon | NUST (MCS)",
       period: "February 2026",
       description:
-        "Participated in an AI Hackathon organised by NUST MCS — built and presented an AI-powered solution under time constraints, collaborating with a team to prototype and demo a working product.",
+        "Participated in an AI Hackathon organised by NUST (MCS) — built and presented an AI-powered solution under time constraints, collaborating with a team to prototype and demo a working product.",
     },
   ],
 };
