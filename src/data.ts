@@ -259,16 +259,29 @@ export const resumeData: ResumeData = {
       description: "Participated in a cybersecurity hackathon at NUST (MCS) focused on practical cybersecurity challenges in a competitive environment.",
     },
     {
+      title: "Build the Future with AI — Innovation Hacks",
+      period: "June 1–30, 2026",
+      distinction: "Certificate of Participation",
+      description: "Participated in Innovation Hacks’ global hackathon focused on building AI projects with code and no-code tools.",
+      links: [{ href: "/certificates/build-the-future-with-ai-2026.png", label: "View Certificate" }],
+    },
+    {
       title: "National Hackathon — FAST University Islamabad Autocamp",
       period: "June 2026",
-      links: [{ href: "https://github.com/suhama101/fast-hackathon", label: "GitHub" }],
+      links: [
+        { href: "https://github.com/suhama101/fast-hackathon", label: "GitHub" },
+        { href: "/certificates/national-ai-hackathon-2026-workshop.pdf", label: "View Certificate" },
+      ],
       description:
-        "Participated in the National Hackathon Autocamp at FAST University Islamabad — built and presented an AI-powered solution under competitive time constraints, collaborating with a team to deliver a working product.",
+        "Participated in the National Hackathon Autocamp at FAST University Islamabad — built and presented an AI-powered solution under competitive time constraints, collaborating with a team to deliver a working product. The certificate documents participation in the two-day Agentic AI Workshop held June 16–17, 2026.",
     },
     {
       title: "CUST Hackathon",
       period: "June 2026",
-      links: [{ href: "https://github.com/suhama101/-BidEngine", label: "GitHub" }],
+      links: [
+        { href: "https://github.com/suhama101/-BidEngine", label: "GitHub" },
+        { href: "/certificates/cust-hackathon-2026.jpg", label: "View Certificate" },
+      ],
       description:
         "Participated in CUST Hackathon — built an AI-powered Bid Engine that automates bid generation and analysis using LLM integration; project repository available on GitHub.",
     },
