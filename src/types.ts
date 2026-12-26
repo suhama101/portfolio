@@ -12,6 +12,21 @@ export interface ClientProjectDetails {
   contributions: string[];
 }
 
+export interface ProjectRecord {
+  id: string;
+  title: string;
+  tech: string;
+  role?: string;
+  links?: PortfolioLink[];
+  description: string;
+  achievements?: string[];
+  type?: string;
+  clientDetails?: ClientProjectDetails;
+  featured?: boolean;
+}
+
+export type Project = ProjectRecord & { category: "professional" | "independent" };
+
 export interface ResumeData {
   name: string;
   title: string;
@@ -58,23 +73,8 @@ export interface ResumeData {
     tools: string[];
   };
   projects: {
-    professional: {
-      title: string;
-      tech: string;
-      role?: string;
-      links?: PortfolioLink[];
-      description: string;
-      clientDetails?: ClientProjectDetails;
-    }[];
-    independent: {
-      title: string;
-      tech: string;
-      role?: string;
-      links?: PortfolioLink[];
-      description?: string;
-      achievements?: string[];
-      type?: string;
-    }[];
+    professional: ProjectRecord[];
+    independent: ProjectRecord[];
   };
   research: {
     title: string;

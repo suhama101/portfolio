@@ -1,14 +1,14 @@
 import express from "express";
 import path from "path";
-import { createServer as createViteServer } from "vite";
 import { GoogleGenAI } from "@google/genai";
 import dotenv from "dotenv";
 
 dotenv.config();
 
 const app = express();
-const PORT = 3000;
+const PORT = Number(process.env.PORT || 3000);
 
+app.disable("x-powered-by");
 app.use(express.json());
 
 // Initialize Gemini SDK lazily to protect against crash on missing keys
@@ -147,8 +147,8 @@ function generateFallbackMatch(jd: string) {
 
 // API: Match Job Description
 app.post("/api/match-jd", async (req, res) => {
-  const { jd } = req.body;
-  if (!jd || typeof jd !== "string") {
+  const { jd } = req.body ?? {};
+  if (typeof jd !== "string" || !jd.trim()) {
     res.status(400).json({ error: "Job description is required" });
     return;
   }
@@ -203,8 +203,8 @@ Ensure the response satisfies "application/json" and has proper escape character
 
     const parsedData = JSON.parse(response.text || "{}");
     res.json({ ...parsedData, usingFallback: false });
-  } catch (error: any) {
-    console.error("Gemini match API Error:", error);
+  } catch {
+    console.error("Gemini matching failed. Using local fallback.");
     // Graceful fallback on API error
     const fallback = generateFallbackMatch(jd);
     res.json(fallback);
@@ -213,8 +213,8 @@ Ensure the response satisfies "application/json" and has proper escape character
 
 // API: Recruiter Interactive Chatbot Assistant
 app.post("/api/chat-recruiter", async (req, res) => {
-  const { message, history } = req.body;
-  if (!message) {
+  const { message, history } = req.body ?? {};
+  if (typeof message !== "string" || !message.trim()) {
     res.status(400).json({ error: "Message is required" });
     return;
   }
@@ -298,15 +298,17 @@ Rules:
     });
 
     res.json({ text: response.text || "I'm sorry, I couldn't process that response.", usingFallback: false });
-  } catch (error) {
-    console.error("Gemini chat API Error:", error);
+  } catch {
+    console.error("Gemini chat failed. Using local fallback.");
     res.json({ text: "Suhama is an expert in React, Node.js, and LLM integrations. For instant communication, please contact her directly at suhamamustafa1@gmail.com or +92 344 1272583.", usingFallback: true });
   }
 });
 
 // Serve static elements in production, and dev server in dev mode
 async function startServer() {
-  if (process.env.NODE_ENV !== "production") {
+  app.use("/api", (_req, res) => { res.status(404).json({error:"Unknown API route"}); });
+  if (process.env.NODE_ENV !== "production" && !process.argv.includes("--production")) {
+    const {createServer: createViteServer} = await import("vite");
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: "spa",
@@ -320,8 +322,11 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Server is running at http://localhost:${PORT}`);
+  const listener = app.listen(PORT, process.env.HOST || "0.0.0.0", () => {
+    const address = listener.address();
+    if (address && typeof address !== "string") {
+      console.log(`Server is running at http://localhost:${address.port}`);
+    }
   });
 }
 

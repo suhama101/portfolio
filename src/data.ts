@@ -1,4 +1,4 @@
-import { ResumeData } from "./types";
+import type { ResumeData } from "./types";
 
 export const resumeData: ResumeData = {
   name: "Suhama Mustafa",
@@ -111,6 +111,7 @@ export const resumeData: ResumeData = {
   projects: {
     professional: [
       {
+        id: "noshirwan",
         title: "Noshirwan & Sons — Corporate Website",
         tech: "Next.js, React, TypeScript, Tailwind CSS, GitHub, Vercel, DirectAdmin, Google Search Console",
         description: "Designed, developed, and deployed a responsive corporate website for Noshirwan & Sons, showcasing industrial supplies, procurement services, construction materials, and IT solutions.",
@@ -138,6 +139,7 @@ export const resumeData: ResumeData = {
         },
       },
       {
+        id: "issb",
         title: "ISSB Website — Government Client",
         tech: "Next.js, Node.js, Aiven Cloud (MySQL)",
         links: [
@@ -146,18 +148,21 @@ export const resumeData: ResumeData = {
         description: "Full-stack government-client web application using Next.js, Node.js, REST APIs, and MySQL. Contributed over 80% across dynamic interfaces, backend APIs, and database schema design.",
       },
       {
+        id: "pagb",
         title: "PAGB Website — Pakistan Army Green Book",
         tech: "Next.js, Node.js, REST APIs",
         links: [{ href: "https://pagb.org.pk", label: "Live Site" }],
         description: "Developed and deployed 3+ live modules for Pakistan Army Green Book, with responsive interfaces, REST API integration, Git workflows, code reviews, and Agile delivery.",
       },
       {
+        id: "fpsc",
         title: "FPSC Administrative Dashboard",
         tech: "HTML5, CSS3, JavaScript",
         links: [{ href: "https://fpsc-eight.vercel.app", label: "Open Project" }],
         description: "UI/UX Dashboard Prototype for an administrative workflow. This work is presented as a design prototype, not a deployed production application.",
       },
       {
+        id: "inotech",
         title: "Inotech Solutions Website",
         tech: "HTML, CSS, JavaScript",
         links: [{ href: "https://inotech.vercel.app/hardware/hardware.html", label: "Open Project" }],
@@ -166,6 +171,8 @@ export const resumeData: ResumeData = {
     ],
     independent: [
       {
+        id: "smarthire",
+        featured: true,
         title: "SmartHire AI — Full-Stack App & Published AI Agent Skill",
         tech: "MCP, SKILL.md, Next.js, Node.js, Gemini LLM, JWT Authentication",
         links: [
@@ -179,6 +186,7 @@ export const resumeData: ResumeData = {
         ],
       },
       {
+        id: "care-circle",
         title: "Care Circle — Food and Essentials Redistribution Application",
         tech: "Applied research platform",
         links: [

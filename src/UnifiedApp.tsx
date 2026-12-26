@@ -1,128 +1,267 @@
-import { useState } from "react";
-import { ArrowDown, ArrowUpRight, BookOpen, Check, Github, GraduationCap, Linkedin, Mail, MapPin, Menu, Phone, X } from "lucide-react";
-import { resumeData } from "./data";
-import type { ClientProjectDetails, PortfolioLink } from "./types";
+import { SiteHeader } from "./components/SiteHeader";
+import { Hero, Practice } from "./components/Hero";
+import { Highlights } from "./components/Highlights";
+import { About } from "./components/About";
+import { Experience } from "./components/Experience";
+import { Projects } from "./components/Projects";
+import { Research } from "./components/Research";
+import { Manuscripts } from "./components/Manuscripts";
+import { Skills } from "./components/Skills";
+import { Education } from "./components/Education";
+import { Competitions } from "./components/Competitions";
+import { Writing } from "./components/Writing";
+import { Contact } from "./components/Contact";
+import { SiteFooter } from "./components/SiteFooter";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { navigation } from "./portfolio";
 
-type Project = { title: string; tech: string; links?: PortfolioLink[]; description?: string; achievements?: string[]; type: "professional" | "independent"; clientDetails?: ClientProjectDetails };
-const projectFilters = [
-  ["all", "All Work"],
-  ["professional", "Professional · Web Development"],
-  ["independent", "Independent & Applied AI"],
-] as const;
-const primaryProjects: Project[] = [
-  ...resumeData.projects.independent.slice(0, 1).map((project) => ({ ...project, type: "independent" as const })),
-  ...resumeData.projects.professional.map((project) => ({ ...project, type: "professional" as const })),
-  ...resumeData.projects.independent.slice(1).map((project) => ({ ...project, type: "independent" as const })),
-];
-const navigation = [["About", "about"], ["Experience", "experience"], ["Projects", "projects"], ["Research", "research"], ["Manuscripts", "manuscripts"], ["Skills", "skills"], ["Education", "education"], ["Writing", "writing"], ["Contact", "contact"]];
+const panels: Record<string, string[][]> = {
+  about: [
+    ["about", "Profile"],
+    ["practice", "Practice & highlights"],
+  ],
+  projects: [
+    ["projects", "Project explorer"],
+    ["smart-demo", "SmartHire demo"],
+  ],
+  competitions: [
+    ["competitions", "November & December"],
+    ["summer", "June & July"],
+    ["winter", "February"],
+  ],
+  research: [
+    ["research", "RARE26"],
+    ["evaluation", "Evaluation"],
+    ["thesis", "MS thesis"],
+    ["zero-shot", "Zero-shot pipeline"],
+  ],
+};
+function route(hash: string) {
+  const id = hash.slice(1);
+  const parent = navigation.find(
+    ([, name]) => name === id || panels[name]?.some(([key]) => key === id),
+  );
+  return parent
+    ? { active: parent[1], id, label: parent[0] }
+    : { active: "home", id: "home", label: "Home" };
+}
 
-function ExternalLink({ href, label }: { href: string; label: string; key?: string }) {
-  return <a className="text-link" href={href} target="_blank" rel="noreferrer">{label} <ArrowUpRight size={15} /></a>;
-}
-function SectionHeading({ eyebrow, title, copy }: { eyebrow: string; title: string; copy?: string }) {
-  return <div className="section-heading"><span className="eyebrow">{eyebrow}</span><h2>{title}</h2>{copy && <p>{copy}</p>}</div>;
-}
 export default function UnifiedApp() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [projectFilter, setProjectFilter] = useState<(typeof projectFilters)[number][0]>("all");
-  const [skillSearch, setSkillSearch] = useState("");
-  const visibleProjects = primaryProjects.filter((project) => projectFilter === "all" || project.type === projectFilter);
-  const skillGroups: [string, string[]][] = [["Frontend", resumeData.skills.frontend], ["Backend", resumeData.skills.backend], ["Databases", resumeData.skills.databases], ["AI & Automation", resumeData.skills.ai_ml], ["Medical AI", resumeData.skills.medical_ai], ["Deep Learning", resumeData.skills.deep_learning], ["Research", resumeData.skills.research], ["Libraries", resumeData.skills.libraries], ["Programming", resumeData.skills.programming], ["Tools & Delivery", resumeData.skills.tools]];
-
-  return <div className="site-shell">
-    <header className="site-nav"><a className="brand" href="#home" onClick={() => setMenuOpen(false)}><span className="brand-mark">SM</span><span>Suhama Mustafa</span></a><button className="menu-toggle" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={20} /> : <Menu size={20} />}</button><nav className={menuOpen ? "nav-links is-open" : "nav-links"} aria-label="Primary navigation">{navigation.map(([label, id]) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}</a>)}<div className="nav-socials"><a href={resumeData.socials.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={17} /></a><a href={resumeData.socials.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={17} /></a><a href={resumeData.socials.medium} target="_blank" rel="noreferrer" aria-label="Medium"><BookOpen size={17} /></a></div></nav></header>
-    <main>
-      <section className="hero section-wrap" id="home"><div className="hero-copy"><div className="eyebrow hero-eyebrow"><MapPin size={14} /> {resumeData.location}</div><h1>{resumeData.name}<span>{resumeData.title}</span></h1><p className="hero-lede">I build production web applications and MCP-powered AI agent skills, and research medical image understanding through computer vision and vision-language models.</p><div className="hero-stack">Next.js <i /> React <i /> Node.js <i /> AI/LLM Integrations <i /> MCP <i /> Computer Vision <i /> Medical VLMs</div><div className="hero-actions"><a className="button button-primary" href="#projects">View Development Projects <ArrowDown size={16} /></a><a className="button button-outline" href="#research">Explore Research <ArrowDown size={16} /></a><a className="button button-outline" href="#contact">Contact Me <ArrowUpRight size={16} /></a></div>
-        <div className="hero-contact"><a href={`mailto:${resumeData.email}`}><Mail size={15} /> {resumeData.email}</a><a href={resumeData.socials.github} target="_blank" rel="noreferrer"><Github size={15} /> GitHub</a><a href={resumeData.socials.linkedin} target="_blank" rel="noreferrer"><Linkedin size={15} /> LinkedIn</a><a href={resumeData.socials.medium} target="_blank" rel="noreferrer"><BookOpen size={15} /> Medium</a></div></div><aside className="hero-aside"><span className="aside-label">Two connected practices</span><strong>Shipping useful systems. Asking better research questions.</strong><p>Full-stack delivery and medical AI research meet in a practice grounded in careful evaluation, usable interfaces, and reliable integrations.</p><span className="availability"><span /> Open to full-stack, backend, AI-integration roles and relevant research collaborations</span></aside></section>
-      <section className="credibility section-wrap" aria-label="Professional highlights"><div><span>Development</span><strong>Production web applications</strong></div><div><span>Research</span><strong>Medical AI & vision-language models</strong></div><div><span>Based in</span><strong>Rawalpindi, Pakistan</strong></div></section>
-      <section className="section-wrap section-block about-section" id="about"><SectionHeading eyebrow="About" title="A builder with a research lens" copy={resumeData.summary} /><div className="about-grid"><p>I have hands-on experience delivering production web applications using Next.js, React, Node.js, REST APIs, and SQL databases, including government-client systems developed end-to-end. My development work includes JWT authentication, responsive interfaces, database-backed application design, and LLM-powered products using Gemini and Groq.</p><p>I am comfortable with Git-based workflows, code reviews, and Agile delivery. My research focuses on Medical Artificial Intelligence, Computer Vision, Medical Vision-Language Models, Multimodal Learning, and Zero-Shot Medical Image Classification. I explore how visual representations and medical textual knowledge can support adaptive and reliable medical image understanding.</p></div></section>
-      <section className="section-wrap section-block" id="experience"><SectionHeading eyebrow="Experience" title="Professional Experience" copy="Software development and design for corporate websites, government-client platforms, and branded digital experiences." /><div className="experience-list">{resumeData.experience.map((experience) => <article className="experience-item" key={`${experience.company}-${experience.period}`}><div className="experience-meta"><span>{experience.period}</span><span>{experience.location}</span></div><div className="experience-body"><h3>{experience.role}</h3><p className="company">{experience.company}</p><ul>{experience.achievements.map((achievement) => <li key={achievement}><Check size={16} />{achievement}</li>)}</ul></div></article>)}</div></section>
-      <section className="section-wrap section-block projects-section" id="projects">
-        <SectionHeading eyebrow="Development & Applied AI" title="Projects with a clear path from idea to delivery" copy="Public work is linked where verified. Government-client work is described without exposing restricted source code or private material." />
-        <div className="filter-row" role="group" aria-label="Filter projects">
-          {projectFilters.map(([filter, label]) => (
-            <button key={filter} className={projectFilter === filter ? "filter-button active" : "filter-button"} aria-pressed={projectFilter === filter} onClick={() => setProjectFilter(filter)}>
-              {label}
-            </button>
-          ))}
+  const [current, setCurrent] = useState(() => route(location.hash));
+  const { active, id, label } = current;
+  const index = navigation.findIndex(([, name]) => name === active);
+  const view = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
+  const direction = useRef(1);
+  const wheel = useRef({ last: 0, total: 0, locked: false });
+  useLayoutEffect(() => {
+    const main = view.current!;
+    main.scrollTop = 0;
+    if (location.hash) main.focus({ preventScroll: true });
+  }, [current]);
+  useEffect(() => {
+    const main = view.current!;
+    const change = (hash: string, push = false) => {
+      const next = route(hash);
+      direction.current =
+        navigation.findIndex(([, name]) => name === next.active) >= index
+          ? 1
+          : -1;
+      if (push && location.hash !== hash) history.pushState(null, "", hash);
+      setCurrent(next);
+    };
+    const sync = () => change(location.hash);
+    const click = (e: MouseEvent) => {
+      if (
+        e.defaultPrevented ||
+        e.button ||
+        e.ctrlKey ||
+        e.shiftKey ||
+        e.metaKey ||
+        e.altKey
+      )
+        return;
+      const hash = (e.target as Element).closest<HTMLAnchorElement>(
+        'a[href^="#"]',
+      )?.hash;
+      if (!hash) return;
+      e.preventDefault();
+      if (hash === "#main-content") {
+        main.focus();
+        return;
+      }
+      change(hash, true);
+    };
+    const step = (d: number) => {
+      const next = navigation[index + d];
+      if (next) change("#" + next[1], true);
+    };
+    const edge = (d: number) =>
+      d < 0
+        ? main.scrollTop <= 1
+        : main.scrollTop + main.clientHeight >= main.scrollHeight - 2;
+    const key = (e: KeyboardEvent) => {
+      if (
+        e.defaultPrevented ||
+        e.altKey ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.shiftKey ||
+        !e.key.startsWith("Arrow") ||
+        (e.target as Element).closest(
+          "input,textarea,select,[contenteditable],.is-open,.extras.open",
+        ) ||
+        document.querySelector(".nav-links.is-open,.extras.open")
+      )
+        return;
+      const d = ["ArrowDown", "ArrowRight"].includes(e.key) ? 1 : -1;
+      if (["ArrowUp", "ArrowDown"].includes(e.key) && !edge(d)) {
+        e.preventDefault();
+        main.scrollBy({ top: d * 72, behavior: "instant" });
+        return;
+      }
+      e.preventDefault();
+      if (!e.repeat) step(d);
+    };
+    // One section per wheel burst. Let long panels consume their own scroll first.
+    const onWheel = (e: WheelEvent) => {
+      if (
+        e.ctrlKey ||
+        Math.abs(e.deltaX) >= Math.abs(e.deltaY) ||
+        document.querySelector(".nav-links.is-open,.extras.open")
+      )
+        return;
+      const w = wheel.current,
+        now = performance.now();
+      if (now - w.last > 190) {
+        w.total = 0;
+        w.locked = false;
+      }
+      w.last = now;
+      if (w.locked) {
+        e.preventDefault();
+        return;
+      }
+      if (!edge(e.deltaY)) {
+        w.total = 0;
+        return;
+      }
+      e.preventDefault();
+      w.total += e.deltaY * (e.deltaMode ? 32 : 1);
+      if (Math.abs(w.total) >= 48) {
+        w.locked = true;
+        step(Math.sign(w.total));
+      }
+    };
+    let start: { x: number; y: number; up: boolean; down: boolean } | undefined;
+    const touch = (e: TouchEvent) => {
+      const t = e.touches[0];
+      start =
+        e.touches.length === 1 &&
+        !(e.target as Element).closest(".gallery-stage,input,textarea")
+          ? { x: t.clientX, y: t.clientY, up: edge(-1), down: edge(1) }
+          : undefined;
+    };
+    const end = (e: TouchEvent) => {
+      if (!start || e.touches.length) return;
+      const dx = start.x - e.changedTouches[0].clientX,
+        dy = start.y - e.changedTouches[0].clientY;
+      if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6)
+        step(Math.sign(dx));
+      else if (
+        Math.abs(dy) > 85 &&
+        Math.abs(dy) > Math.abs(dx) * 1.6 &&
+        (dy > 0 ? start.down : start.up)
+      )
+        step(Math.sign(dy));
+      start = undefined;
+    };
+    document.addEventListener("click", click);
+    window.addEventListener("hashchange", sync);
+    window.addEventListener("keydown", key);
+    main.addEventListener("wheel", onWheel, { passive: false });
+    main.addEventListener("touchstart", touch, { passive: true });
+    main.addEventListener("touchend", end);
+    return () => {
+      document.removeEventListener("click", click);
+      window.removeEventListener("hashchange", sync);
+      window.removeEventListener("keydown", key);
+      main.removeEventListener("wheel", onWheel);
+      main.removeEventListener("touchstart", touch);
+      main.removeEventListener("touchend", end);
+    };
+  }, [index]);
+  const pages = {
+    home: <Hero />,
+    about:
+      id === "practice" ? (
+        <>
+          <Practice />
+          <Highlights />
+        </>
+      ) : (
+        <About />
+      ),
+    experience: <Experience />,
+    projects: <Projects demo={id === "smart-demo"} />,
+    research: <Research panel={id} />,
+    manuscripts: <Manuscripts />,
+    skills: <Skills />,
+    education: <Education />,
+    competitions: <Competitions panel={id} />,
+    writing: <Writing />,
+    contact: (
+      <>
+        <Contact />
+        <SiteFooter />
+      </>
+    ),
+  };
+  const options = panels[active];
+  return (
+    <div className="site-shell">
+      <SiteHeader active={active} />
+      <main
+        ref={view}
+        tabIndex={-1}
+        id="main-content"
+        aria-label={label}
+        data-page={active}
+      >
+        <div className="frame">
+          <motion.div
+            className="slide"
+            key={id}
+            initial={
+              reduced ? false : { opacity: 0, y: direction.current * 24 }
+            }
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: reduced ? 0 : 0.42,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
+            {options && (
+              <nav
+                className="subpages section-wrap"
+                aria-label={label + " views"}
+              >
+                {options.map(([key, text]) => (
+                  <a
+                    key={key}
+                    href={"#" + key}
+                    aria-current={key === id ? "page" : undefined}
+                  >
+                    {text}
+                  </a>
+                ))}
+              </nav>
+            )}
+            {pages[active]}
+          </motion.div>
         </div>
-        <div className="project-grid">
-          {visibleProjects.map((project, index) => {
-            const details = project.clientDetails;
-
-            return <article className="project-card" key={project.title}>
-              <div className="project-card-top">
-                <span className="project-number">0{index + 1}</span>
-                <span className="project-badge">{details ? "Professional client project" : project.title.includes("Care Circle") ? "Applied research" : project.type === "professional" ? "Professional work" : "Independent work"}</span>
-              </div>
-              <h3>{project.title}</h3>
-              {details && <div className="project-meta">{details.role} · {details.period}</div>}
-              {details && <img className="project-thumbnail" {...details.thumbnail} loading="lazy" decoding="async" />}
-              <p>{project.description}</p>
-              {project.achievements && <ul className="project-bullets">{project.achievements.map((achievement) => <li key={achievement}>{achievement}</li>)}</ul>}
-              <div className="tech-list">{project.tech.split(", ").map((technology) => <span key={technology}>{technology}</span>)}</div>
-              {details && <details className="project-details">
-                <summary>Project details</summary>
-                <p>{details.description}</p>
-                <ul>{details.contributions.map((contribution) => <li key={contribution}>{contribution}</li>)}</ul>
-              </details>}
-              <div className="project-links">
-                {details && <a className="button button-outline button-small" href={details.liveUrl} target="_blank" rel="noreferrer">
-                  Live Website <ArrowUpRight size={15} aria-hidden="true" />
-                </a>}
-                {project.links?.map((link) => <ExternalLink key={link.href} {...link} />)}
-              </div>
-            </article>;
-          })}
-        </div>
-      </section>
-      <section className="research-band" id="research"><div className="section-wrap research-intro"><SectionHeading eyebrow="Research Profile" title="Medical image understanding, with multimodal context" copy="My research examines multimodal approaches to medical image understanding, particularly the interaction between visual representations and medical textual knowledge. My experience includes medical image classification under severe class imbalance, CNN- and transformer-based vision models, comparative evaluation, and multimodal AI systems." /><div className="research-interests"><span>Research interests</span><div>{["Medical Artificial Intelligence", "Computer Vision", "Medical Vision-Language Models", "Multimodal Learning", "Vision-Language Learning", "Zero-Shot Learning", "Medical Image Analysis", "Deep Learning", "Reliable Machine Learning", "LLM-Assisted Multimodal AI"].map((interest) => <b key={interest}>{interest}</b>)}</div></div></div><div className="section-wrap research-list">{resumeData.research.map((item) => <article className="research-item" key={item.title}><div className="research-copy"><span className="status">{item.status}</span><h3>{item.title}</h3><p>{item.description}</p><small>{item.publication}</small>{item.details && <ul className="detail-list">{item.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>}{item.standings && <div className="standings"><span>Challenge standings</span>{item.standings.map((standing) => <b key={standing}>{standing}</b>)}</div>}{item.metrics && <div className="metrics"><span>Internal held-out evaluation</span><div>{item.metrics.map((metric) => <b key={metric.label}><strong>{metric.value}</strong>{metric.label}</b>)}</div></div>}</div>{item.links && <div className="research-links">{item.links.map((link) => <ExternalLink key={link.href} {...link} />)}</div>}</article>)}</div></section>
-      <section className="section-wrap section-block manuscripts-section" id="manuscripts"><SectionHeading eyebrow="Research Manuscripts" title="Two first-author manuscripts under review" /><div className="manuscript-grid">{resumeData.manuscripts.map((item) => <article className="manuscript-card" key={item.title}><span className="status">{item.status}</span><h3>{item.title}</h3><p>{item.description}</p><div className="authors"><strong>Authors</strong><span>{item.authors.join(", ")}</span></div></article>)}</div></section>
-      <section className="section-wrap section-block skills-section" id="skills"><SectionHeading eyebrow="Toolkit" title="Technical & research skills" copy="A deliberately broad toolkit for building, integrating, evaluating, and communicating technical work." /><div className="skills-toolbar"><span>Search the stack</span><input aria-label="Search skills" value={skillSearch} onChange={(event) => setSkillSearch(event.target.value)} placeholder="e.g. Next.js, ViT, PostgreSQL" /></div><div className="skills-grid">{skillGroups.map(([name, groupItems]) => { const items = groupItems.filter((item) => item.toLowerCase().includes(skillSearch.toLowerCase())); return <div className="skill-group" key={name}><h3>{name}</h3><div>{items.map((item) => <span key={item}>{item}</span>)}</div></div>; })}</div></section>
-      <section className="section-wrap section-block education-section" id="education"><SectionHeading eyebrow="Education" title="Academic foundation" /><div className="education-list">{resumeData.education.map((item) => <article key={item.degree}><GraduationCap size={20} /><div><h3>{item.degree}</h3><p>{item.institution} · {item.location}</p><span>{item.period} · {item.cvData}</span>{item.coursework && <p className="coursework"><strong>Coursework completed:</strong> {item.coursework}</p>}</div></article>)}</div><div className="education-list foundation-list">{resumeData.academicFoundation.map((item) => <article key={item.degree}><GraduationCap size={20} /><div><h3>{item.degree}</h3><p>{item.institution}</p><span>{item.period}</span></div></article>)}</div></section>
-      <section className="section-wrap activities section-block" id="competitions" aria-labelledby="competitions-title">
-        <div className="section-heading">
-          <span className="eyebrow">Additional Work</span>
-          <h2 id="competitions-title">Hackathons &amp; Competitions</h2>
-        </div>
-        <div className="activities-grid">
-          {resumeData.achievements.map((competition) => (
-            <article key={competition.title}>
-              <div>
-                <span>{competition.period}</span>
-                <h3>{competition.title}</h3>
-                {competition.distinction && <p><strong>{competition.distinction}</strong></p>}
-                {competition.venue && <p>{competition.venue}</p>}
-                {competition.description && <p>{competition.description}</p>}
-              </div>
-              {competition.links && (
-                <div className="activity-links">
-                  {competition.links.map(({ href, label }) => (
-                    <a
-                      key={href}
-                      className="button button-outline"
-                      href={href}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`${label} for ${competition.title} (opens in a new tab)`}
-                    >
-                      {label} <ArrowUpRight size={15} aria-hidden="true" />
-                    </a>
-                  ))}
-                </div>
-              )}
-            </article>
-          ))}
-        </div>
-      </section>
-      <section className="section-wrap section-block writing-section" id="writing" aria-labelledby="writing-title">
-        <div className="section-heading">
-          <h2 id="writing-title">Writing &amp; Articles</h2>
-          <p>I’m interested in how AI and technology shape healthcare, education, and society.</p>
-        </div>
-        <a className="button button-outline" href={resumeData.socials.medium} target="_blank" rel="noreferrer">Read my articles on Medium <ArrowUpRight size={16} /></a>
-      </section>
-      <section className="contact-section" id="contact"><div className="section-wrap contact-inner"><div><span className="eyebrow">Contact & availability</span><h2>Open to thoughtful product engineering and research collaboration.</h2><p>Available for full-stack, backend, and AI-integration roles in Islamabad/Rawalpindi or remotely, as well as relevant research collaborations.</p><div className="contact-details"><a href={`mailto:${resumeData.email}`}><Mail size={16} /> {resumeData.email}</a><a href={`tel:${resumeData.phone.replace(/\s/g, "")}`}><Phone size={16} /> {resumeData.phone}</a><a href={resumeData.socials.medium} target="_blank" rel="noreferrer"><BookOpen size={16} /> Medium</a></div></div><div className="contact-actions"><a className="button button-primary" href={`mailto:${resumeData.email}`}><Mail size={17} /> Email Me</a></div></div></section>
-    </main><footer className="footer section-wrap"><span>© {new Date().getFullYear()} Suhama Mustafa</span><div><a href={resumeData.socials.github} target="_blank" rel="noreferrer">GitHub</a><a href={resumeData.socials.linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href={resumeData.socials.medium} target="_blank" rel="noreferrer">Medium</a><a href={`mailto:${resumeData.email}`}>Email</a></div></footer>
-  </div>;
+      </main>
+    </div>
+  );
 }

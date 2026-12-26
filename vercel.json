@@ -1,6 +1,25 @@
 {
-  "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/$1" },
-    { "source": "/(.*)", "destination": "/" }
+  "buildCommand": "npm run build:static",
+  "outputDirectory": "dist",
+  "routes": [
+    {
+      "src": "/private(?:/.*)?|/Suhama_Mustafa_(?:AI_Engineer|Full_Stack_CV)[.]pdf",
+      "status": 404,
+      "headers": { "Cache-Control": "no-store" }
+    },
+    {
+      "src": "/api(?:/.*)?",
+      "status": 404,
+      "headers": { "Cache-Control": "no-store" }
+    },
+    {
+      "src": "/.*",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin"
+      },
+      "continue": true
+    },
+    { "handle": "filesystem" }
   ]
 }
