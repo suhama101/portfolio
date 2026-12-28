@@ -6,6 +6,12 @@ import { Deferred } from "./Deferred";
 import { Evaluation } from "./Evaluation";
 const ConceptPipeline = lazy(() => import("./ConceptPipeline"));
 
+const barmResults = [
+  ["CRC-VAL-HE-7K", "75.70%", "81.25%", "+5.55 pp"],
+  ["WSSS4LUAD", "65.71%", "69.60%", "+3.89 pp"],
+  ["SICAPv2 (Original)", "57.82%", "56.53%", "−1.29 pp"],
+];
+
 const sicapResults = [
   ["CONCH Baseline", "57.82%", "59.23%"],
   ["BARM-3", "56.53%", "56.17%"],
@@ -17,6 +23,39 @@ const sicapResults = [
 function ThesisEvaluation() {
   return (
     <div className="min-w-0 text-[15px]">
+      <table className="w-full text-right text-[13px] tabular-nums max-[375px]:text-[12px] sm:text-[15px]">
+        <caption className="status pb-3 text-left">
+          BARM-3 Cross-Dataset Evaluation
+        </caption>
+        <thead className="text-(--blue)">
+          <tr>
+            <th scope="col" className="py-2 text-left">Dataset</th>
+            <th scope="col" className="pl-1">CONCH Baseline</th>
+            <th scope="col" className="pl-1 whitespace-nowrap">BARM-3</th>
+            <th scope="col" className="pl-1">Difference</th>
+          </tr>
+        </thead>
+        <tbody>
+          {barmResults.map(([dataset, baseline, barm, difference]) => (
+            <tr key={dataset} className="border-t border-(--line)">
+              <th scope="row" className="py-2 text-left font-medium">{dataset}</th>
+              <td className="pl-1">{baseline}</td>
+              <td className="pl-1">{barm}</td>
+              <td className="pl-1 whitespace-nowrap">{difference}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="text-[13px]">
+        Scores show balanced accuracy. Differences are in percentage points (pp).
+        I used CRC-VAL-HE-7K for development and WSSS4LUAD and SICAPv2 for subsequent evaluation.
+      </p>
+      <p className="mb-7">
+        BARM-3 improved balanced accuracy over the official CONCH baseline on
+        colorectal and lung histopathology datasets but underperformed on SICAPv2.
+        These findings motivated further investigation of local visual evidence
+        and adaptive score fusion to address dataset-specific limitations.
+      </p>
       <table className="w-full text-right text-[13px] tabular-nums sm:text-[15px]">
         <caption className="status pb-3 text-left">
           SICAPv2 · Balanced accuracy
