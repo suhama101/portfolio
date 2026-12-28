@@ -6,6 +6,65 @@ import { Deferred } from "./Deferred";
 import { Evaluation } from "./Evaluation";
 const ConceptPipeline = lazy(() => import("./ConceptPipeline"));
 
+const sicapResults = [
+  ["CONCH Baseline", "57.82%", "59.23%"],
+  ["BARM-3", "56.53%", "56.17%"],
+  ["Global AutoCLIP (Matched2)", "59.14%", "61.79%"],
+  ["Local Equal Fusion", "59.76%", "60.80%"],
+  ["Local AutoCLIP (Matched2)", "62.83%", "63.76%"],
+];
+
+function ThesisEvaluation() {
+  return (
+    <div className="min-w-0 text-[15px]">
+      <table className="w-full text-right text-[13px] tabular-nums sm:text-[15px]">
+        <caption className="status pb-3 text-left">
+          SICAPv2 · Balanced accuracy
+        </caption>
+        <thead className="text-(--blue)">
+          <tr>
+            <th scope="col" className="py-2 text-left">Method</th>
+            <th scope="col" className="pl-2">Original</th>
+            <th scope="col" className="pl-2">Additional</th>
+          </tr>
+        </thead>
+        <tbody>
+          {sicapResults.map(([method, original, additional]) => (
+            <tr key={method} className="border-t border-(--line) last:text-(--teal)">
+              <th scope="row" className="py-2 text-left font-medium">{method}</th>
+              <td className="pl-2">{original}</td>
+              <td className="pl-2">{additional}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>
+        On both SICAPv2 partitions, BARM-3 scored below the CONCH baseline.
+        Local AutoCLIP scored higher than global AutoCLIP and equal fusion,
+        suggesting that local visual evidence and adaptive weighting can help.
+        Distinguishing fine-grained Gleason grades remains challenging.
+      </p>
+      <div className="standings">
+        <span>Evaluation datasets</span>
+        <b>23,855 image records across four partitions from three datasets</b>
+      </div>
+      <ul className="detail-list">
+        <li>CRC-VAL-HE-7K · Colorectal tissue · 7,081 images</li>
+        <li>SICAPv2 · Prostate tissue · 2,122 original images and 9,959 additional patient-disjoint images</li>
+        <li>WSSS4LUAD · Lung tissue · 4,693 images</li>
+      </ul>
+      <details className="mt-5">
+        <summary className="text-(--blue)">Research technologies and methods</summary>
+        <p>
+          Python, PyTorch, CONCH, Vision Transformers, Vision-Language Models,
+          Zero-Shot Learning, Cosine Similarity, Morphology-Aware Representations,
+          Score Fusion, Local-View Aggregation, Statistical Evaluation
+        </p>
+      </details>
+    </div>
+  );
+}
+
 export function Research({ panel }: { panel: string }) {
   return (
     <section className="research-band" id="research">
@@ -30,12 +89,20 @@ export function Research({ panel }: { panel: string }) {
               panel === "thesis" ? !item.metrics : !!item.metrics,
             )
             .map((item) => (
-              <article className="research-item" key={item.title}>
+              <article
+                className={panel === "thesis"
+                  ? "research-item grid gap-y-7 min-[901px]:grid-cols-2 min-[901px]:gap-x-[6%]"
+                  : "research-item"}
+                key={item.title}
+              >
                 <div className="research-copy">
                   <span className="status">{item.status}</span>
                   <h3>{item.title}</h3>
                   <p>{item.description}</p>
                   <small>{item.publication}</small>
+                  {panel === "thesis" && (
+                    <h4 className="status mt-6">Research contributions</h4>
+                  )}
                   {item.details && (
                     <ul className="detail-list">
                       {item.details.map((detail) => (
@@ -57,6 +124,7 @@ export function Research({ panel }: { panel: string }) {
                     </a>
                   )}
                 </div>
+                {panel === "thesis" && <ThesisEvaluation />}
                 {item.links && (
                   <div className="research-links">
                     {item.links.map((link) => (

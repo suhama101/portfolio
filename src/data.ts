@@ -217,12 +217,18 @@ export const resumeData: ResumeData = {
       standings: ["136th among 258 participants in the Open Phase", "23rd among 31 selected teams in Closed Testing"],
     },
     {
-      title: "MS Thesis — Medical Vision-Language Models & Multimodal Medical Image Understanding",
-      publication: "NUST (MCS)",
-      status: "Ongoing",
-      description: "Conducting research on medical vision-language models and multimodal learning, with a current focus on training-free zero-shot medical image classification.",
+      title: "Training-Free Morphology-Informed Inference in Histopathology Vision-Language Models: Cross-Dataset Reliability Analysis and Local-View Fusion",
+      publication: "National University of Sciences and Technology (NUST), MCS · 28 December 2026",
+      status: "Ongoing — Experimental Consolidation and Supervisor Review",
+      description: "My MS thesis examines when morphological knowledge improves zero-shot histopathology classification and when it introduces errors. I use CONCH, a pretrained pathology vision-language foundation model, to test how local visual evidence and decision rules can improve predictions without retraining.",
       authors: ["Suhama Mustafa"],
-      details: ["Investigating how medical textual knowledge can be effectively integrated with visual representations, including image-adaptive knowledge retrieval and weighting strategies.", "Evaluating these approaches across multiple medical imaging datasets and model configurations to understand when knowledge adaptation is beneficial and where its limitations arise."],
+      details: [
+        "I studied how tissue architecture, cell morphology and spatial organization help distinguish tissue classes.",
+        "I independently developed BARM-3, a training-free decision mechanism that compares baseline and morphology-aware predictions and selectively refines them based on their scores.",
+        "Across three datasets, I compared methods, ran ablation studies, analyzed prediction failures and performed statistical validation.",
+        "For prostate tissue, I tested local-view fusion and adapted the existing AutoCLIP method to study adaptive weighting.",
+        "I compared the mathematical formulation with approaches in the literature to assess methodological distinctiveness.",
+      ],
     },
   ],
   manuscripts: [
